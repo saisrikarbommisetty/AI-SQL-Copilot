@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI SQL Copilot</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+
+</head>
+
+<body>
+
+    <!-- Background Orbs -->
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo-section">
+
+                <div class="logo-icon">
+                    🤖
+                </div>
+
+                <div>
+
+                    <h2>AI SQL Copilot</h2>
+
+                    <span>
+                        Powered by Gemini 2.5 Flash
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button
+                class="new-chat-btn"
+                onclick="newChat()">
+
+                + New Chat
+
+            </button>
+
+            <div class="history-header">
+
+                Recent Queries
+
+            </div>
+
+            <div
+                id="history"
+                class="history-list">
+
+            </div>
+
+          <div
+    id="history"
+    class="history-list">
+
+</div>
+
+<div class="sidebar-footer">
+
+
+            <button
+                class="clear-history-btn" onclick="clearAllChats()">
+
+                🗑 Clear History
+
+            </button>
+
+
+</div>
+
+
+        </aside>
+
+        <!-- Main Area -->
+
+        <main class="main-content">
+
+            <!-- Top Bar -->
+
+            <div class="top-bar">
+
+                <div>
+
+                    <h1>
+                        AI SQL Copilot
+                    </h1>
+
+                    <p>
+                        Generate Production Ready SQL Instantly
+                    </p>
+
+                </div>
+
+                <div class="top-right">
+
+                    <div class="status-badge">
+
+                        🟢 AI Engine Ready
+
+                    </div>
+
+                    <div class="stats-card">
+
+                        Queries
+
+                        <span id="queryCount">
+
+                            0
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Chat Area -->
+
+            <div id="chat-box">
+
+                <div class="welcome-card">
+
+                    <div class="welcome-icon">
+
+                        🚀
+
+                    </div>
+
+                    <h2>
+
+                        Welcome to AI SQL Copilot
+
+                    </h2>
+                    <p>
+
+                        AI-powered SQL assistant that converts
+                        plain English into optimized SQL queries
+                        instantly.
+
+                    </p>
+
+                    <div class="examples">
+
+                        <div
+                            class="example-card"
+                            onclick="fillExample(this)">
+
+                            Create employee table with id,
+                            name and salary
+
+                        </div>
+
+                        <div
+                            class="example-card"
+                            onclick="fillExample(this)">
+
+                            Show employees earning above 50000
+
+                        </div>
+
+                        <div
+                            class="example-card"
+                            onclick="fillExample(this)">
+
+                            Join employees and departments
+
+                        </div>
+
+                        <div
+                            class="example-card"
+                            onclick="fillExample(this)">
+
+                            Find top 10 highest salaries
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Input Area -->
+
+            <div class="input-wrapper">
+
+                <div class="input-container">
+
+                    <input
+                        id="prompt"
+                        type="text"
+                        placeholder="Describe the SQL query you need..."" />
+
+                    <button
+                        id="sendBtn"
+                        onclick="sendPrompt()">
+
+                        ➜
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+
+</html>
